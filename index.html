@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday Amaan!</title>
+    <style>
+        /* ==============================
+           Base & Background Styling 
+           ============================== */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0c10;
+            color: #66fcf1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Keeps all animations contained */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Twinkling Star Background */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            z-index: 1;
+            animation: twinkle 4s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        /* ==============================
+           Main Content Container 
+           ============================== */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 40px;
+            background: rgba(31, 40, 51, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            width: 80%;
+            max-width: 600px;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.5s ease;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px #45a29e;
+            margin: 0 0 10px 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #c5c6c7;
+            margin: 0 0 30px 0;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #45a29e;
+            font-weight: bold;
+        }
+
+        /* ==============================
+           Content State Toggling
+           ============================== */
+        #originalContent, #wishMessage {
+            transition: all 0.8s ease-in-out;
+            width: 100%;
+        }
+
+        #wishMessage {
+            position: absolute;
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .show-wish {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            pointer-events: auto !important;
+        }
+
+        .wish-text {
+            font-size: 1.8rem;
+            color: #ffffff;
+            line-height: 1.6;
+            text-shadow: 0 0 10px #45a29e;
+        }
+
+        /* ==============================
+           Interactive Elements
+           ============================== */
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background-color: transparent;
+            color: #66fcf1;
+            border: 2px solid #66fcf1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            z-index: 20;
+            position: relative;
+        }
+
+        button:hover {
+            background-color: #66fcf1;
+            color: #0b0c10;
+            box-shadow: 0 0 20px #66fcf1;
+            transform: scale(1.05);
+        }
+
+        /* Hides button after click */
+        button.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.5);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        /* Rocket Styling */
+        .rocket {
+            position: absolute;
+            bottom: -150px;
+            font-size: 6rem;
+            transition: transform 2s cubic-bezier(0.5, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0px 10px 10px rgba(255, 100, 0, 0.5));
+        }
+
+        .launch {
+            transform: translateY(-130vh);
+        }
+
+        /* ==============================
+           Animated Stickers
+           ============================== */
+        .sticker {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        .show-sticker {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(-10deg); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Sticker positioning */
+        .st-1 { top: -40px; left: -40px; font-size: 3.5rem;}
+        .st-2 { top: -50px; right: 20px; font-size: 4rem; }
+        .st-3 { bottom: 20px; left: -50px; font-size: 3.5rem; }
+        .st-4 { bottom: -30px; right: -30px; font-size: 4.5rem; }
+        .st-5 { top: 40%; left: -70px; }
+        .st-6 { top: 30%; right: -60px; }
+
+        /* ==============================
+           Falling Ribbons (Added!)
+           ============================== */
+        .ribbon {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            border-radius: 5px;
+            z-index: 2; /* Behind container, in front of stars */
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes ribbon-fall {
+            0% { 
+                transform: translateY(-120vh) rotate(0deg) translateX(0px); 
+                opacity: 1; 
+            }
+            25% { transform: translateY(-60vh) rotate(90deg) translateX(20px); }
+            50% { transform: translateY(0vh) rotate(180deg) translateX(-20px); }
+            75% { transform: translateY(60vh) rotate(270deg) translateX(20px); }
+            100% { 
+                transform: translateY(120vh) rotate(360deg) translateX(0px); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    
+    <div class="container" id="mainContainer">
+        <div id="originalContent">
+            <h1>Happy Birthday, Amaan!</h1>
+            <h2>Celebrating <span class="highlight">20 Years</span> of Awesomeness</h2>
+            <p style="color: #c5c6c7; margin-bottom: 30px;">Est. 15-06-2006</p>
+        </div>
+
+        <div id="wishMessage">
+            <p class="wish-text">Welcome to your 20s! 🚀<br><br>May your year be filled with zero bugs, stellar adventures, and endless successful launches. Keep reaching for the stars!</p>
+        </div>
+
+        <div class="sticker st-1">🎈</div>
+        <div class="sticker st-2">🎉</div>
+        <div class="sticker st-3">🎂</div>
+        <div class="sticker st-4">🎁</div>
+        <div class="sticker st-5">🥳</div>
+        <div class="sticker st-6">🎊</div>
+
+        <button id="launchBtn">Launch Celebration</button>
+    </div>
+
+    <div id="rocket" class="rocket">🚀</div>
+
+    <script>
+        // DOM Elements
+        const launchBtn = document.getElementById('launchBtn');
+        const rocket = document.getElementById('rocket');
+        const originalContent = document.getElementById('originalContent');
+        const wishMessage = document.getElementById('wishMessage');
+        const stickers = document.querySelectorAll('.sticker');
+        const mainContainer = document.getElementById('mainContainer');
+
+        // Function to generate ribbons dynamically
+        function createRibbons() {
+            // Palette that complements the existing teal theme + adds celebration pops
+            const ribbonColors = ['#66fcf1', '#45a29e', '#c5c6c7', '#f8e45c', '#ffffff']; 
+            const ribbonsPerSide = 20; // 40 ribbons total
+
+            for (let i = 0; i < ribbonsPerSide * 2; i++) {
+                const ribbon = document.createElement('div');
+                ribbon.classList.add('ribbon');
+
+                // Randomized properties
+                const color = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+                const duration = Math.random() * 3 + 4; // 4s to 7s fall time
+                const delay = Math.random() * 3; // 0s to 3s delay before starting
+                const width = Math.random() * 8 + 5; // 5px to 13px wide
+
+                // Positioning - 50% left side, 50% right side
+                let xPosition;
+                if (i % 2 === 0) {
+                    // Left Side (0% to 25% viewport width)
+                    xPosition = Math.random() * 25;
+                } else {
+                    // Right Side (75% to 100% viewport width)
+                    xPosition = Math.random() * 25 + 75;
+                }
+
+                // Apply Styles
+                ribbon.style.backgroundColor = color;
+                ribbon.style.left = `${xPosition}vw`;
+                ribbon.style.width = `${width}px`;
+                ribbon.style.height = `${width * 3}px`; // Length is proportional
+                
+                ribbon.style.animationName = 'ribbon-fall';
+                ribbon.style.animationDuration = `${duration}s`;
+                ribbon.style.animationDelay = `${delay}s`;
+                ribbon.style.animationTimingFunction = 'linear';
+                ribbon.style.animationIterationCount = 'infinite'; // Keep them falling
+
+                // Add to the page
+                document.body.appendChild(ribbon);
+            }
+        }
+
+        // Main Click Event
+        launchBtn.addEventListener('click', function() {
+            // 1. Trigger Rocket Launch & Update Button
+            rocket.classList.add('launch');
+            launchBtn.innerText = "Liftoff! 🌠";
+            launchBtn.classList.add('hidden'); // Smooth hide
+
+            // 2. Add a glow effect to the container
+            mainContainer.style.boxShadow = "0 0 50px rgba(102, 252, 241, 0.5)";
+
+            // 3. Trigger content swap, stickers, and ribbons after brief delay
+            setTimeout(() => {
+                // Morph content
+                originalContent.classList.add('fade-out');
+                wishMessage.classList.add('show-wish');
+
+                // Call the ribbon creation function (they will fall infinitely now)
+                createRibbons();
+
+                // Stagger sticker pop-ins
+                stickers.forEach((sticker, index) => {
+                    setTimeout(() => {
+                        sticker.classList.add('show-sticker');
+                        // Add floating animation afterward
+                        setTimeout(() => sticker.classList.add('floating'), 600); 
+                    }, index * 150);
+                });
+
+            }, 800); // 0.8s after launch click
+        });
+    </script>
+
+</body>
+</html>
